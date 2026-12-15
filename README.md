@@ -11,6 +11,29 @@
 
 > 上图为示例数据（虚构群聊），不是真实聊天内容。
 
+## 一键安装（复制即可）
+
+### 复制给 DSH
+
+```text
+请把 https://github.com/IIIstorm/wechat-group-digest 安装为 DSH Skill，位置 ~/.agents/skills/wechat-group-digest（Windows 为 %USERPROFILE%\.agents\skills\wechat-group-digest），确认 SKILL.md 存在；完成后告诉我如何刷新 DSH。
+```
+
+### 自己在 PowerShell 里复制运行
+
+```powershell
+$skills = "$env:USERPROFILE\.agents\skills"
+$dest = "$skills\wechat-group-digest"
+New-Item -ItemType Directory -Force $skills | Out-Null
+if (Test-Path "$dest\.git") { git -C $dest pull --ff-only }
+elseif (Test-Path $dest) { Write-Host "目录已存在但不是 Git 仓库：$dest，请先移走或删除" }
+else { git clone https://github.com/IIIstorm/wechat-group-digest.git $dest }
+```
+
+安装（或更新）后**重启/刷新 DSH**，再按下面的[安装后开通](#安装后开通)发送开通提示词。重复运行上面的命令即可更新技能。
+
+**没有 Git？** 在 GitHub 页面点 **Code → Download ZIP**，下载 [main.zip](https://github.com/IIIstorm/wechat-group-digest/archive/refs/heads/main.zip)，解压后把 `wechat-group-digest-main` 重命名为 `wechat-group-digest`，放到 `%USERPROFILE%\.agents\skills\`，确保存在 `%USERPROFILE%\.agents\skills\wechat-group-digest\SKILL.md`，然后重启/刷新 DSH。
+
 ## 功能
 
 - **每群一份**：不把多个群混在一起；每个群单独出日报、单独一张 PNG。
@@ -47,35 +70,22 @@ send_groups.py（Python smtplib → SMTP）
 - Windows 10 / 11（64 位）
 - 电脑微信 **4.x**，且本人已登录
 - Python 3.10+（用 Python 3.12 测试）
+- Git（用于复制安装和更新；没有 Git 可以手动下载 ZIP）
 - Microsoft Edge（用于无头渲染）
 - DeepSeek Harness（用于模型总结、定时任务、触发技能）
 - 网络（安装依赖、发邮件）
 
-## 快速开始
+## 安装后开通
 
-### 1. 安装技能
-
-克隆到 DSH 的技能目录：
-
-```powershell
-git clone https://github.com/IIIstorm/wechat-group-digest.git "$env:USERPROFILE\.agents\skills\wechat-group-digest"
-```
-
-或者把 `wechat-group-digest` 文件夹解压/复制到 `%USERPROFILE%\.agents\skills\`，确认存在：
+安装完成后重启/刷新 DSH，然后复制下面整段发给 DSH：
 
 ```text
-%USERPROFILE%\.agents\skills\wechat-group-digest\SKILL.md
+用 wechat-group-digest 技能，帮我开通微信群聊日报：每天 08:40 汇总电脑微信里「群A」「群B」的聊天，每群生成一张趣味 PNG（附 PDF/MD，挑 1–2 个话题深入分析并给 AI 意见），发到我的邮箱 me@example.com；微信重新登录和邮箱授权码我会配合。
 ```
-
-然后刷新或重启 DSH。
-
-### 2. 对 DSH 说一句话
-
-> 用 wechat-group-digest 技能，帮我开通微信群聊日报：每天 08:40 汇总电脑微信里「群A」「群B」的聊天，每群生成一张趣味 PNG（附 PDF/MD，挑 1–2 个话题深入分析并给 AI 意见），发到我的邮箱 me@example.com；微信重新登录和邮箱授权码我会配合。
 
 按需替换群名、时间、邮箱。
 
-### 3. 首次开通时你会被要求配合两件事
+### 首次开通时你会被要求配合两件事
 
 1. **重新登录一次微信**：技能会关闭微信，然后请你从桌面重新打开并登录，用一次性的方式获取本机数据库密钥（通过 wechat-decrypt + Frida）。之后日常运行不需要再做。
 2. **填写邮箱 SMTP 信息**：把 `%USERPROFILE%\.wechat-digest\config.json` 里的 `username` / `password` / `from` / `to` 填成你的邮箱信息。163 邮箱的 `password` 必须填「客户端授权码」，不是登录密码。**不要把授权码发到聊天或写进仓库。**

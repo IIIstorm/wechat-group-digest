@@ -10,6 +10,12 @@ git clone https://github.com/IIIstorm/wechat-group-digest.git "$env:USERPROFILE\
 
 或者把 `wechat-group-digest` 文件夹解压到 `%USERPROFILE%\.agents\skills\`，确认存在 `%USERPROFILE%\.agents\skills\wechat-group-digest\SKILL.md`。完成后刷新或重启 DSH。
 
+**也可以直接发给 DSH 安装：**
+
+```text
+请把 https://github.com/IIIstorm/wechat-group-digest 安装为 DSH Skill，位置 ~/.agents/skills/wechat-group-digest（Windows 为 %USERPROFILE%\.agents\skills\wechat-group-digest），确认 SKILL.md 存在；完成后告诉我如何刷新 DSH。
+```
+
 > 技能本身不含密钥；配置保存在你自己的 `%USERPROFILE%\.wechat-digest\`。首次开通需要你配合一次微信重新登录，以及填写邮箱 SMTP 授权码。
 
 ## 首次开通（一句话）
