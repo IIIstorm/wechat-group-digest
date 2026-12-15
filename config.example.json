@@ -1,0 +1,10 @@
+{
+  "provider": "email",
+  "email": {
+    "smtpUrl": "smtps://smtp.163.com:994",
+    "username": "you@163.com",
+    "password": "在此填写邮箱SMTP客户端授权码（不是登录密码）",
+    "from": "you@163.com",
+    "to": "you@163.com"
+  }
+}

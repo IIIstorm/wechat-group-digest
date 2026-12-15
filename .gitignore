@@ -1,0 +1,23 @@
+# local secrets / config
+config.json
+*.key
+key_windows.txt
+
+# runtime state
+raw/
+archive/
+decrypted/
+wechat_files/
+
+# python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+.pytest_cache/
+
+# editors / os
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
