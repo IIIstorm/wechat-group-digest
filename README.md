@@ -1,9 +1,9 @@
 # wechat-group-digest
 
-**微信群聊日报 · 每群一张趣味 PNG，定时发到你的邮箱。**  
+**微信群聊日报 · 每群一张趣味 PNG，附深度话题与 AI 意见，定时发到你的邮箱。**  
 一个 DeepSeek Harness（DSH）Skill。
 
-把电脑上 Windows 微信 4.x 的选定群聊，按群整理成「趣味播报风」日报：每个群单独一张 PNG（另附 PDF、Markdown），通过 SMTP 发送到你的邮箱，并可通过 DSH 每天自动执行。
+把电脑上 Windows 微信 4.x 的选定群聊，按群整理成「趣味播报风」日报：每个群单独一张 PNG（另附 PDF、Markdown），通过 SMTP 发送到你的邮箱，并可通过 DSH 每天自动执行。每群还会从聊天里挑 1–2 个值得展开的话题，做简短深度分析并给出 AI 意见。
 
 > 非腾讯、非 DeepSeek 官方项目。仅限在你自己的设备、自己的微信账号、你有权访问的数据上使用。使用前请阅读[隐私与风险](#隐私与风险)。
 
@@ -14,6 +14,7 @@
 ## 功能
 
 - **每群一份**：不把多个群混在一起；每个群单独出日报、单独一张 PNG。
+- **深度话题 + AI 意见**：每群挑 1–2 个有价值、有意义或有意思的话题，做简短深度分析，并用一个单独的「🤖 AI 意见」给出明确、可执行的判断或建议。
 - **趣味贴纸风**：奶油黄背景 + 粗黑描边卡片 + 荧光笔高亮 + 群名大标题；正文也采用轻松有趣的播报语气。
 - **三种格式**：每群一张 PNG（1680px 宽，适合手机看/转发）+ A4 PDF + Markdown 原稿。
 - **一封邮件**：所有群的 PNG/PDF/MD 作为附件，合并在一封邮件中发送。
@@ -30,7 +31,7 @@
 collect.py（刷新镜像；读取指定群「昨天 00:00 → 现在」）
    │  输出 raw/<日期>/<slug>.txt + manifest.json
    ▼
-DSH 模型（每个群写一份趣味日报 Markdown）
+DSH 模型（每个群写一份趣味日报 Markdown；挑 1–2 个话题深挖，并给出 AI 意见）
    ▼
 render_fun.py（Playwright + Microsoft Edge → 每群一张 PNG + PDF）
    ▼
@@ -70,7 +71,7 @@ git clone https://github.com/IIIstorm/wechat-group-digest.git "$env:USERPROFILE\
 
 ### 2. 对 DSH 说一句话
 
-> 用 wechat-group-digest 技能，帮我开通微信群聊日报：每天 08:40 汇总电脑微信里「群A」「群B」的聊天，每群生成一张趣味 PNG（附 PDF/MD），发到我的邮箱 me@example.com；微信重新登录和邮箱授权码我会配合。
+> 用 wechat-group-digest 技能，帮我开通微信群聊日报：每天 08:40 汇总电脑微信里「群A」「群B」的聊天，每群生成一张趣味 PNG（附 PDF/MD，挑 1–2 个话题深入分析并给 AI 意见），发到我的邮箱 me@example.com；微信重新登录和邮箱授权码我会配合。
 
 按需替换群名、时间、邮箱。
 
@@ -165,7 +166,7 @@ python "$skill\scripts\render_fun.py" "$env:USERPROFILE\.wechat-digest\archive\2
 见 [PROMPTS.md](PROMPTS.md)：首次开通、手动生成、改群/时间、诊断等一句话提示词都在里面。
 
 ```
-用 wechat-group-digest 技能，把「群A」「群B」从昨天到现在的聊天做成每群一张趣味 PNG（附 PDF/MD），发到我的邮箱。
+用 wechat-group-digest 技能，把「群A」「群B」从昨天到现在的聊天做成每群一张趣味 PNG（附 PDF/MD，挑 1–2 个话题深入分析并给 AI 意见），发到我的邮箱。
 ```
 
 ## 目录结构
